@@ -6,3 +6,8 @@
 - **[a1_pr_flow_report.html](./a1_pr_flow_report.html)**：`A1` 项目 `RPT` 与 `LOG` 各阶段交互式网页版汇总报告
 - **[RUN_INNOVUS.md](./RUN_INNOVUS.md)**：Innovus 26.10 P&R Flow 使用说明与活文档（`v0.6`）
 - **[ckt06_63_t22m7_usage_guide.html](./ckt06_63_t22m7_usage_guide.html)**：`ainode063` (`ckt06`) T22M7 开发环境使用说明
+
+## 关联项目与工具仓库链接
+
+- **HiStudio `v0.1` Release**：https://github.com/Givemeafive/HiStudio/releases/tag/v0.1 （协作邀请页：https://github.com/Givemeafive/HiStudio/invitations）
+- **HK1V11 项目仓库**：https://github.com/ymzhuuuuufz0313l/HK1V11 （协作邀请页：https://github.com/ymzhuuuuufz0313l/HK1V11/invitations）
