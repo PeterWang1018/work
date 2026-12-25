@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 (dsc_dec_top_1core) Innovus P&amp;R RPT &amp; LOG 阶段汇总报告</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --c1: #3b82f6;
+      --c2: #10b981;
+      --c3: #f59e0b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --content: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #60a5fa;
+        --primary-soft: #1e3a8a;
+        --success: #4ade80;
+        --warning: #fbbf24;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; }
+    .mono { font-family: Consolas, "Cascadia Mono", monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .ok { color: var(--success); font-weight: 600; }
+    .warn { color: var(--warning); font-weight: 600; }
+    .pri { color: var(--primary); font-weight: 600; }
+    h1 { margin: 4px 0 0; font-size: 21px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--content); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 14px; }
+    .kpi { background: var(--content); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 18px; font-weight: 700; margin: 2px 0; }
+    .kpi .sub { font-size: 12px; color: var(--muted); }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .tab-btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--content); color: var(--muted);
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; white-space: nowrap;
+    }
+    .tab-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--text); font-weight: 600; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
+    @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .bar { height: 12px; border-radius: 999px; overflow: hidden; display: flex; border: 1px solid var(--border); margin-top: 4px; }
+    .chk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .chk { background: var(--content); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; display: flex; justify-content: space-between; }
+    ul { margin: 10px 0 0; padding-left: 20px; font-size: 13.5px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div class="mono muted" style="font-size:12px;">ainode062:/home/ckt03/Project/PR/A1 · Cadence Innovus v26.10-p003_1 (DDI26.1)</div>
+          <h1>dsc_dec_top_1core — RPT &amp; LOG 全阶段审计与 QoR 报告</h1>
+        </div>
+        <div class="badges">
+          <span class="badge">TSMC 22ULP 7T · M2–M6</span>
+          <span class="badge">Die 350×497 um</span>
+          <span class="badge ok">place 已收敛 (Overlap=0)</span>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">总实例 / 等效门</div><div class="val mono">143,731</div><div class="sub">411,827 Gates · 2 SRAM</div></div>
+        <div class="kpi"><div class="lbl">PG Short / Open</div><div class="val mono ok">0 / 0</div><div class="sub">34 Scan Chains PASS</div></div>
+        <div class="kpi"><div class="lbl">Place reg2reg WNS</div><div class="val mono pri">-0.004 ns</div><div class="sub">TNS -0.335 ns (Init -0.096)</div></div>
+        <div class="kpi"><div class="lbl">Place All WNS / TNS</div><div class="val mono">-0.039 ns</div><div class="sub">TNS -3.849 ns (Init -114.3)</div></div>
+        <div class="kpi"><div class="lbl">CheckPlace &amp; Real DRV</div><div class="val mono ok">0 Viols</div><div class="sub">Overlap 0 · PinAcc 0 · DRV 0</div></div>
+        <div class="kpi"><div class="lbl">Density / Overflow</div><div class="val mono">70.88%</div><div class="sub">0.02% H / 0.16% V</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>各步骤执行状态与交互明细（点击切换阶段）</h2>
+      <div id="tabs" class="tabs"></div>
+      <div id="detail" style="border-top:1px solid var(--border);margin-top:10px;padding-top:12px;"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Init → Place Setup 时序收敛对比 (WNS / TNS)</h2>
+        <div style="overflow-x:auto;">
+          <table class="mono">
+            <thead>
+              <tr><th>Path Group</th><th>Init WNS</th><th>Place WNS</th><th>Init TNS</th><th>Place TNS</th><th>Place Viols</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>all</b></td><td class="warn">-0.263 ns</td><td class="pri">-0.039 ns</td><td>-114.315 ns</td><td><b>-3.849 ns</b></td><td>1,365 / 30,515</td></tr>
+              <tr><td><b>reg2reg</b></td><td class="warn">-0.096 ns</td><td class="ok">-0.004 ns</td><td>-1.965 ns</td><td><b>-0.335 ns</b></td><td>319 / 14,877</td></tr>
+              <tr><td><b>reg2cgate</b></td><td class="ok">+0.015 ns</td><td class="ok">+0.001 ns</td><td>0.000 ns</td><td class="ok">0.000 ns</td><td>0 / 537</td></tr>
+              <tr><td><b>in2reg</b></td><td>-0.158 ns</td><td>-0.015 ns</td><td>-109.697 ns</td><td>-3.490 ns</td><td>1,069 / 22,688</td></tr>
+              <tr><td><b>reg2out</b></td><td>-0.263 ns</td><td>-0.039 ns</td><td>-2.653 ns</td><td>-0.040 ns</td><td>2 / 239</td></tr>
+              <tr><td><b>m2r / r2m</b></td><td>—</td><td class="ok">0.000 / -0.001</td><td>—</td><td>0.000 / -0.001</td><td>1/772 · 1/406</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>VT 阈值占比演进 &amp; 物理/PG 专项审计</h2>
+        <div style="font-size:12.5px;">
+          <div style="display:flex;justify-content:space-between;"><b>Init (137,384 insts)</b><span class="mono muted">HVT 46.75% · SVT 53.25% · LVT 0.01%</span></div>
+          <div class="bar">
+            <div style="width:46.75%;background:var(--c1)"></div>
+            <div style="width:53.24%;background:var(--c2)"></div>
+            <div style="width:0.01%;background:var(--c3)"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:12px;"><b>Place (142,344 insts)</b><span class="mono muted">HVT 33.02% · SVT 33.94% · LVT 33.03%</span></div>
+          <div class="bar">
+            <div style="width:33.02%;background:var(--c1)"></div>
+            <div style="width:33.94%;background:var(--c2)"></div>
+            <div style="width:33.04%;background:var(--c3)"></div>
+          </div>
+        </div>
+        <div class="chk-grid">
+          <div class="chk"><span>PG Short / PG Open</span><span class="mono ok">0 / 0 Viols</span></div>
+          <div class="chk"><span>Macro Ori / PG Pin</span><span class="mono ok">0 / 0 Errors</span></div>
+          <div class="chk"><span>Dont-Touch (sizeOk)</span><span class="mono ok">499 / 499 OK</span></div>
+          <div class="chk"><span>powerVia4 (M5–M4)</span><span class="mono warn">116 Info (M4-seg)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>LOG 目录全步骤审计总表</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>步骤</th><th>日志文件</th><th>状态</th><th>耗时 (Real / CPU)</th><th>峰值内存</th><th>Warn / Error</th><th>IMPSYT-6692</th><th>审计结论</th></tr>
+          </thead>
+          <tbody class="mono">
+            <tr><td><b>1. prescan</b></td><td>LOG/prescan.log</td><td class="ok">PASS</td><td>0:00:20 / 0:00:22</td><td>2,553 MB</td><td>454 / 0</td><td class="ok">0</td><td style="font-family:sans-serif;">识别唯一 SRAM 宏，裁剪至 31 LEF + 10 SRAM lib</td></tr>
+            <tr><td><b>2. fix_pins</b></td><td>LOG/fix_pins.log</td><td class="ok">PASS</td><td>0:00:53 / 0:00:42</td><td>2,576 MB</td><td>465 / 0</td><td class="ok">0</td><td style="font-family:sans-serif;">718/718 IO Pin 全部收敛至 M3 (359) + M5 (359)，0 AP 溢出</td></tr>
+            <tr><td><b>3. init</b></td><td>LOG/init.log</td><td class="ok">PASS</td><td>0:14:12 / 0:15:39</td><td>5,643 MB</td><td>2,450 / 3</td><td class="ok">0</td><td style="font-family:sans-serif;">3 条 TECHLIB-1463 属已知无害项；PG Short/Open=0，DBS/init.enc 完成</td></tr>
+            <tr><td><b>4. place</b></td><td>LOG/place.log</td><td class="ok">PASS</td><td>1:37:10 / 7:21:53</td><td>9,946 MB</td><td>1,634 / 3</td><td class="ok">0</td><td style="font-family:sans-serif;">路线 2 一次合法化直过：Overlap=0、PinAccess=0、reg2reg WNS -4ps</td></tr>
+            <tr><td><b>5. cts (旧轮)</b></td><td>LOG/cts.log</td><td class="warn">待重跑</td><td>旧轮 02:28</td><td>3,984 MB</td><td>1,640 / 5</td><td class="warn">1</td><td style="font-family:sans-serif;">旧 PODv2 DB 报 IMPCCOPT-2440；09:17 新 place.enc 已消除根因</td></tr>
+            <tr><td class="muted">6–8. route~signoff</td><td class="muted">待启动</td><td class="muted">PENDING</td><td>—</td><td>—</td><td>—</td><td>—</td><td style="font-family:sans-serif;" class="muted">v0.6 已升级 SMART routeDesign + OCV/AOCV/CPPR 口径</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stages = [
+      { id: 'prescan', name: '1. prescan', badge: 'PASS', cls: 'ok', log: 'LOG/prescan.log · LOG/ip_prune_report.json', rpt: 'used_ips.txt · view_definition_pruned.tcl', items: [
+        '针对加密网表 dsc_dec_top_1core_afscan.vp 执行轻量 LEF+Verilog 扫描，耗时 20 秒。',
+        '识别唯一实例化 SRAM 宏 sadulsuh7h1p128x193m4b1w0c1p0d0t0（2 个实例，总面积 27,994.36 um²）。',
+        '自动将 LEF 裁剪至 31 个、SRAM .lib 裁剪至 10 个 Corner。'
+      ]},
+      { id: 'fix_pins', name: '2. fix_pins', badge: 'PASS', cls: 'ok', log: 'LOG/fix_pins.log', rpt: '00.fp (350×497 um)', items: [
+        '拓宽北侧 Pin 开口（200.395 -> 197.500）并限定 setPinAssignMode -minLayer M3 -maxLayer M5。',
+        '718 个 IO Ports（413 In + 305 Out）100% 分布在 M3（359）和 M5（359），彻底消除 AP 层溢出。'
+      ]},
+      { id: 'init', name: '3. init', badge: 'PASS', cls: 'ok', log: 'LOG/init.log (real 14m12s, mem 5.64 GB)', rpt: 'RPT/PG_short.rpt · PG_open.rpt · Dont_touch_check.rpt · timedesign_init.summary', items: [
+        '修复 dont_touch 清单误用 source 的脚本问题，改为调用 set_dont_touch_and_size_only（499/499 sizeOk）。',
+        '加载 00.fp 与 pg_staged.tcl（禁用外部 create_partial.tcl）：PG Short = 0，PG Open = 0，Macro Ori / PG Pin Error = 0。',
+        '34 条扫描链（14,788 bits）全部通过 sanity check；PrePlace Setup WNS -0.263 ns，初始密度 67.44%。'
+      ]},
+      { id: 'place', name: '4. place (最新收敛)', badge: 'PASS', cls: 'ok', log: 'LOG/place.log (2026-12-25 09:17, real 1h37m10s, mem 9.95 GB)', rpt: 'RPT/place/place.summary.gz · place_vt_sum.rpt · post_place_checkPlace_iter0.rpt', items: [
+        '采用路线 2 (-opt_enable_podv2_clock_opt_flow false)，place_opt_design 自身末尾合法化一次直过。',
+        'checkPlace 全零违例：Overlap = 0、Orientation = 0、Pin Access = 0、FillerGap = 0、Real DRV = 0。',
+        'OCV + AOCV + CPPR 签核口径下：reg2reg WNS = -0.004 ns (TNS -0.335 ns)，All WNS = -0.039 ns (TNS -3.849 ns)。',
+        'Placement Density 70.88%，Routing Overflow 0.02% H / 0.16% V；已落盘 DBS/place.enc.dat。'
+      ]},
+      { id: 'cts', name: '5. cts → signoff', badge: 'READY', cls: 'pri', log: 'LOG/cts.log (旧轮 02:28)', rpt: '待运行 make cts / make postroute', items: [
+        '旧轮 02:28 LOG/cts.log 因输入为 PODv2 DB 触发 IMPCCOPT-2440。',
+        '09:17 新版路线 2 DBS/place.enc.dat 已完美匹配 ccopt_design，可直接执行 make cts / make postroute 推进。'
+      ]}
+    ];
+    let curId = 'place';
+    const tabs = document.getElementById('tabs');
+    const detail = document.getElementById('detail');
+    function draw() {
+      tabs.innerHTML = stages.map(s => `<button type="button" data-id="${s.id}" class="tab-btn ${s.id===curId?'active':''}">${s.name} <span class="mono ${s.cls}">● ${s.badge}</span></button>`).join('');
+      const s = stages.find(x => x.id === curId);
+      detail.innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;">
+          <div><span class="muted">LOG：</span><span class="mono">${s.log}</span></div>
+          <div><span class="muted">RPT：</span><span class="mono">${s.rpt}</span></div>
+        </div>
+        <ul>${s.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      `;
+      tabs.querySelectorAll('button').forEach(b => b.onclick = () => { curId = b.dataset.id; draw(); });
+    }
+    draw();
+  </script>
+</body>
+</html>

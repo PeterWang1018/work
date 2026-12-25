@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ckt06 服务器与 T22M7 (HT7316) 开发环境使用说明 (ainode063)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #7c3aed;
+      --accent-soft: #f5f3ff;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --ok: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-right: 6px;
+      margin-bottom: 10px;
+    }
+    .badge.blue { color: var(--blue); background: var(--blue-soft); }
+
+    h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; color: #0f172a; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .alert-github {
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+
+    .alert-github h2 { margin: 0 0 8px; font-size: 17px; color: var(--warn-text); }
+    .alert-github p { margin: 6px 0; color: #78350f; font-size: 14.5px; }
+    .alert-github a { color: #b45309; font-weight: 600; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 12px;
+    }
+
+    .info-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .info-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .info-value { font-size: 14.5px; font-weight: 600; color: #0f172a; word-break: break-all; }
+
+    code.inline {
+      font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+      word-break: break-all;
+    }
+
+    .code-wrap { position: relative; margin: 12px 0; }
+
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      padding-right: 78px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .copy-btn.copied { background: var(--ok); border-color: var(--ok); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.8px; }
+    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; font-weight: 600; color: #334155; }
+
+    ul, ol { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 7px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .pill { font-size: 13px; background: #f1f5f9; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; color: #0f172a; }
+
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 24px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .card, header.hero, .alert-github { box-shadow: none; break-inside: avoid; }
+      .copy-btn { display: none; }
+      pre { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="badge">T22M7 · 1P7M5X1R-28K (HT7316)</span>
+        <span class="badge blue">ainode063</span>
+      </div>
+      <h1>ckt06 服务器与 T22M7 开发环境使用说明</h1>
+      <p class="subtitle">本指南涵盖账号信息、GitHub 账号准备、本地 VNC 安装与 63 服务器启动、<code class="inline">~/Project/T22M7_design</code> 工作区结构、11+1 共享参考库、Calibre 规则路径、Virtuoso 与 EMX 15.1 快速启动方法。</p>
+    </header>
+
+    <section class="alert-github">
+      <h2>重要准备：请提前申请 GitHub 账号</h2>
+      <p>
+        请提前注册并准备好个人 <strong>GitHub 账号</strong>（<a href="https://github.com" target="_blank" rel="noopener noreferrer">https://github.com</a>），
+        后续将用于下载和更新以下工具：
+      </p>
+      <ul>
+        <li><code class="inline">virtuoso bridge lite</code></li>
+        <li><code class="inline">histudio</code></li>
+      </ul>
+      <p>注册完成后，请将你的 <strong>GitHub 用户名</strong> 发给我，方便提前为你开通相关仓库的访问权限。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">1</span>账号与服务器信息</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">服务器 IP / 主机名</div>
+          <div class="info-value">172.16.186.63 (ainode063)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">登录用户名 / UID</div>
+          <div class="info-value">ckt06 (uid=10006)</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">用户组 / 默认 Shell</div>
+          <div class="info-value">xxw / /bin/csh</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">T22M7 工作目录</div>
+          <div class="info-value">~/Project/T22M7_design</div>
+        </div>
+      </div>
+      <p style="margin: 12px 0 0; font-size: 14px; color: var(--muted);">
+        初始密码已另行私发。建议首次登录后在终端执行 <code class="inline">passwd</code> 修改为个人密码。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span>本地 VNC 客户端下载安装 &amp; 63 服务器启动 vncserver</h2>
+
+      <h3 style="margin: 14px 0 8px; font-size: 15.5px; color: #0f172a;">A. 本地电脑下载安装 TigerVNC Viewer</h3>
+      <ul>
+        <li><strong>下载地址</strong>（任选其一）：
+          <a href="https://github.com/TigerVNC/tigervnc/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> ·
+          <a href="https://sourceforge.net/projects/tigervnc/files/stable/" target="_blank" rel="noopener noreferrer">SourceForge 稳定版</a>
+        </li>
+        <li><strong>Windows</strong>：下载 <code class="inline">tigervnc64-x.y.z.exe</code> 安装包并安装（或解压便携版运行 <code class="inline">vncviewer.exe</code>）。</li>
+        <li><strong>macOS</strong>：下载 <code class="inline">TigerVNC-x.y.z.dmg</code>，打开后将 <code class="inline">TigerVNC Viewer</code> 拖入「应用程序」。</li>
+      </ul>
+
+      <h3 style="margin: 18px 0 8px; font-size: 15.5px; color: #0f172a;">B. 在 172.16.186.63 上启动 vncserver</h3>
+      <ol>
+        <li>本地终端通过 SSH 登录到 63 服务器：</li>
+      </ol>
+      <div class="code-wrap">
+        <pre><code>ssh ckt06@172.16.186.63</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+      <ol start="2">
+        <li><strong>首次使用</strong>需设置 VNC 连接密码（6~8 位；提示 <code class="inline">Would you like to enter a view-only password (y/n)?</code> 输入 <code class="inline">n</code> 即可）：</li>
+      </ol>
+      <div class="code-wrap">
+        <pre><code>vncpasswd</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+      <ol start="3">
+        <li>启动 VNC 桌面会话（默认仅本机回环监听，配合下方 SSH 隧道最安全）：</li>
+      </ol>
+      <div class="code-wrap">
+        <pre><code>vncserver -geometry 1920x1080 -depth 24</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+      <p style="margin: 6px 0 0; font-size: 13.5px; color: var(--muted);">
+        启动后会输出类似 <code class="inline">New 'ainode063:6 (ckt06)' desktop is ainode063:6</code>，请记住显示号（例如 <code class="inline">:6</code>，对应端口为 <code class="inline">5900 + 6 = 5906</code>；实际以终端输出为准）。
+        若不使用 SSH 隧道而需局域网直连，请改用 <code class="inline">vncserver -localhost no -geometry 1920x1080 -depth 24</code> 启动。
+      </p>
+
+      <h3 style="margin: 18px 0 8px; font-size: 15.5px; color: #0f172a;">C. 本地连接 VNC 桌面 &amp; 常用管理命令</h3>
+      <p style="margin: 6px 0 4px;"><strong>推荐方式（SSH 隧道，安全稳定，不受服务器防火墙限制）：</strong></p>
+      <ol>
+        <li>在<strong>本地电脑</strong>新开一个 PowerShell / 终端窗口执行端口转发（将 <code class="inline">5906</code> 替换为实际的 <code class="inline">5900 + 显示号</code>，保持该窗口不要关闭）：</li>
+      </ol>
+      <div class="code-wrap">
+        <pre><code>ssh -N -L 5906:127.0.0.1:5906 ckt06@172.16.186.63</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+      <ol start="2">
+        <li>打开本地安装的 <strong>TigerVNC Viewer</strong>，服务器地址填写 <code class="inline">127.0.0.1:5906</code>，点击 Connect 并输入前面 <code class="inline">vncpasswd</code> 设置的密码即可进入桌面。</li>
+      </ol>
+      <p style="margin: 10px 0 4px; font-size: 13.5px; color: var(--muted);">
+        <strong>备选方式（局域网直连）</strong>：若启动时加了 <code class="inline">-localhost no</code> 且防火墙放行端口，可在 TigerVNC Viewer 中直接填写 <code class="inline">172.16.186.63:5906</code>（或 <code class="inline">172.16.186.63:6</code>）。
+      </p>
+      <p style="margin: 12px 0 4px;"><strong>常用 VNC 管理命令（在 63 终端执行）：</strong></p>
+      <div class="code-wrap">
+        <pre><code>vncserver -list        # 查看当前已启动的 VNC 显示号与 PID
+vncserver -kill :6     # 关闭指定显示号（把 :6 换成实际编号）</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span>已配置好的 T22M7 (HT7316) 开发环境</h2>
+      <p style="margin: 0 0 8px;">登录 <code class="inline">ckt06</code> 后，<code class="inline">~/.cshrc</code> 会自动加载 EDA 环境变量、License、EMX 15.1 与 TSMC 22ULP（<strong>1P7M5X1R-28K</strong>）相关配置：</p>
+      <div class="pill-row">
+        <span class="pill"><strong>Virtuoso:</strong> IC25.1-64b.ISR8.24</span>
+        <span class="pill"><strong>Spectre:</strong> 25.1.0.493.isr14</span>
+        <span class="pill"><strong>Calibre:</strong> 2025.4 (v2025.4_36.20)</span>
+        <span class="pill"><strong>EMX:</strong> 15.1 (v5.1)</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>目录 / 配置项</th>
+            <th>路径 / 用途说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>工作区根目录</td>
+            <td><code class="inline">~/Project/T22M7_design/</code>（已预置 <code class="inline">cds.lib</code>、<code class="inline">.cdsinit</code>、<code class="inline">.cdsenv</code>、<code class="inline">.simrc</code>、<code class="inline">display.drf</code>）</td>
+          </tr>
+          <tr>
+            <td>PDK 路径 (<code class="inline">tsmcN22</code>)</td>
+            <td><code class="inline">/eda/process/22/TSMC_CLN/DesignKit/1P7M5X1R-28K/CRN22ULP_shrink_v1.0_2p3a</code></td>
+          </tr>
+          <tr>
+            <td>Spectre 模型入口</td>
+            <td><code class="inline">.../1P7M5X1R-28K/CRN22ULP_shrink_v1.0_2p3a/models/spectre/toplevel.scs</code>（<code class="inline">section=top_tt</code>）</td>
+          </tr>
+          <tr>
+            <td>Calibre 规则目录</td>
+            <td><code class="inline">/eda/process/22/TSMC_CLN/T22CLN_modify/Calibre/1P7M5X1R-28K/</code>（DRC / LVS / XRC 等）</td>
+          </tr>
+          <tr>
+            <td>QRC / StarRCXT</td>
+            <td><code class="inline">/eda/process/22/TSMC_CLN/T22CLN/CommandFile/{QRC,STAR_RCXT}/1P7M5X1R-28K/</code></td>
+          </tr>
+          <tr>
+            <td><code class="inline">design_lib/</code></td>
+            <td><strong>个人新建的 Schematic / Layout 设计库请统一存放在此目录下</strong></td>
+          </tr>
+          <tr>
+            <td><code class="inline">sim/</code> · <code class="inline">drc_lvs/</code></td>
+            <td>Spectre / ADE 仿真运行目录 · Calibre DRC / LVS / PEX 运行目录</td>
+          </tr>
+          <tr>
+            <td><code class="inline">scripts/</code> · <code class="inline">docs/</code> · <code class="inline">logs/</code></td>
+            <td>自动化脚本、设计文档与运行日志目录</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">4</span>共享基础参考库明细（11 个 A 类库 + HT7316_TCOIL）</h2>
+      <p style="margin: 0 0 8px; font-size: 13.8px; color: var(--muted);">共享路径：<code class="inline">/home/ckt02/Project/T22M7_design/ref_lib/</code>（<strong>仅只读使用</strong>，完整解引用 0 软链，总计 <strong>2.9 GB</strong>，不含 <code class="inline">analog_tie</code> 与 <code class="inline">mrom_svt</code>，已全部写入 <code class="inline">cds.lib</code> 并通过加载校验）：</p>
+      <table>
+        <thead>
+          <tr><th>库名</th><th>类别</th><th>大小</th><th>子目录 / Cell 数</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code class="inline">DECAP_TSMC22ULP</code></td><td>CKT</td><td>12 MB</td><td>75</td></tr>
+          <tr><td><code class="inline">tsmc22ulp_misc_analog</code> + <code class="inline">_layout</code></td><td>CKT + LAY (COMBINE)</td><td>2.4 GB + 36 MB</td><td>109 / 194</td></tr>
+          <tr><td><code class="inline">tsmc22ulp_misc_hv</code> + <code class="inline">_layout</code></td><td>CKT + LAY (COMBINE)</td><td>12 MB + 16 MB</td><td>71 / 163</td></tr>
+          <tr><td><code class="inline">tsmc22ulp_misc_logic</code> + <code class="inline">_layout</code></td><td>CKT + LAY (COMBINE)</td><td>9.0 MB + 9.4 MB</td><td>79 / 86</td></tr>
+          <tr><td><code class="inline">tsmc22ulp_hs_io_stagger</code> + <code class="inline">_layout_WB_1P7M5X1R</code></td><td>CKT + LAY (COMBINE)</td><td>305 MB + 144 MB</td><td>359 / 815</td></tr>
+          <tr><td><code class="inline">tsmc22ulp_kiwi_io_ana_stagger</code> + <code class="inline">_layout_WB_1P7M5X1R</code></td><td>CKT + LAY (COMBINE)</td><td>13 MB + 15 MB</td><td>80 / 164</td></tr>
+          <tr><td><code class="inline">HT7316_TCOIL</code>（含 <code class="inline">Tcoil_cell_1P7M_12G</code>）</td><td>LAY</td><td>508 KB</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">5</span>快速启动 Virtuoso 与环境自检</h2>
+      <ol>
+        <li>登录 <code class="inline">172.16.186.63</code> 的 <strong>VNC 图形桌面</strong>，打开终端。</li>
+        <li>进入 T22M7 工作目录并启动 Virtuoso：</li>
+      </ol>
+      <div class="code-wrap">
+        <pre><code>cd ~/Project/T22M7_design
+virtuoso &amp;</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+      <p style="margin: 12px 0 4px; font-size: 14px; color: var(--muted);">如需自检工具版本与 1P7M EMX 变量是否正常加载，可执行：</p>
+      <div class="code-wrap">
+        <pre><code>virtuoso -W
+spectre -W
+echo "$EMX_T22M7_PROC"</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">6</span>EMX 15.1 电磁仿真与提参（1P7M5X1R）</h2>
+      <p style="margin: 0 0 8px;">63 服务器上的 EMX 15.1 部署在 <code class="inline">/home/ckt02/tools/emx15.1/</code>（已在 <code class="inline">~/.cshrc</code> 自动加载，License <code class="inline">2738@172.16.186.15</code> 已配置）。</p>
+      <ol>
+        <li>自检 EMX 环境（若在 <code class="inline">bash</code> 下使用，请先执行 <code class="inline">source /home/ckt02/tools/emx15.1/emx15.sh</code>）：</li>
+      </ol>
+      <div class="code-wrap">
+        <pre><code>which emx
+emx --version
+which modelgen</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+      <ol start="2">
+        <li><strong>1P7M 工艺叠层文件（<code class="inline">$EMX_T22M7_PROC</code>）</strong>：</li>
+      </ol>
+      <div class="code-wrap">
+        <pre><code>/eda/process/EMX_PROC_FILE/T22_proc/RC_IRCX_CLN22ULP_1P7M+UT-ALRDL_5X1R_typical.proc</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+      <ol start="3">
+        <li>命令行提参示例（以 1P7M T-coil <code class="inline">.gds</code> → <code class="inline">.s3p</code> 为例）：</li>
+      </ol>
+      <div class="code-wrap">
+        <pre><code>emx my_tcoil.gds Tcoil_cell_1P7M_12G "$EMX_T22M7_PROC" \
+  -e 1 -t 1 -v 0.5 --3d='*' \
+  --sweep 0.5e9 50e9 --port=p1=P1 --port=p2=P2 --port=p3=CT \
+  --format=touchstone -s my_tcoil.s3p</code></pre>
+        <button class="copy-btn" type="button" onclick="copyCode(this)">复制</button>
+      </div>
+      <p style="margin: 8px 0 0; font-size: 13.5px; color: var(--muted);">
+        提示：在 Spectre PSS 等高频仿真中调用 EMX 生成的 <code class="inline">.s3p/.s2p</code> 时，请在 <code class="inline">nport</code> 上设置 <code class="inline">interp=bbspice</code>。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">7</span>使用注意事项</h2>
+      <ul>
+        <li><strong>勿混用 M7 / M8 规则</strong>：本账号配置的是 <strong>T22M7 (1P7M5X1R-28K)</strong> 环境，跑 DRC / LVS / XRC 与 EMX 时请务必使用 <code class="inline">1P7M5X1R-28K</code> 规则目录及 <code class="inline">$EMX_T22M7_PROC</code>，不要误选 <code class="inline">1P8M5X1Z1U</code>。</li>
+        <li><strong>只读库保护</strong>：新建个人 Library 请放到 <code class="inline">~/Project/T22M7_design/design_lib/</code> 下，勿尝试修改 <code class="inline">/home/ckt02/Project/T22M7_design/ref_lib/</code> 或 <code class="inline">/eda/process</code> 下的公共只读库。</li>
+        <li><strong>服务器负载</strong>：提交多 Corner 或大规模 Spectre 仿真前，建议先运行 <code class="inline">uptime</code> 和 <code class="inline">free -h</code> 查看当前 CPU 负载与可用内存，合理设置并行任务数和线程数。</li>
+        <li><strong>异常排查</strong>：如遇到 VNC 连接、License 报错或库路径异常，请保留终端报错信息或 <code class="inline">CDS.log</code> 以便快速定位。</li>
+      </ul>
+    </section>
+
+    <footer>
+      ainode063 (172.16.186.63) · ckt06 T22M7 (HT7316 · 1P7M5X1R-28K) 开发环境使用说明
+    </footer>
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      var pre = btn.parentElement.querySelector("pre");
+      var text = pre ? pre.innerText : "";
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "已复制";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = "复制";
+          btn.classList.remove("copied");
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
