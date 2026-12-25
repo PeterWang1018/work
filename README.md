@@ -9,5 +9,9 @@
 
 ## 关联项目与工具仓库链接
 
+- **同事主页 (`ymzhuuuuufz0313l`)**：https://github.com/ymzhuuuuufz0313l
+  - **ymzhu-skills**（公开，27 个数字前后端/工程 Agent Skills）：https://github.com/ymzhuuuuufz0313l/ymzhu-skills
+  - **team-share-public**（公开，综合/Post-PT/FC 迁移等团队技术实践）：https://github.com/ymzhuuuuufz0313l/team-share-public
+  - **daily-record**（公开）：https://github.com/ymzhuuuuufz0313l/daily-record
 - **HiStudio `v0.1` Release**：https://github.com/Givemeafive/HiStudio/releases/tag/v0.1 （协作邀请页：https://github.com/Givemeafive/HiStudio/invitations）
 - **HK1V11 项目仓库**：https://github.com/ymzhuuuuufz0313l/HK1V11 （协作邀请页：https://github.com/ymzhuuuuufz0313l/HK1V11/invitations）
